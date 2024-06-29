@@ -50,10 +50,17 @@ unityBLEBridge.CallStatic("startScan"); //nome "startScan" é em referencia ao q
 ```
 ![image](https://github.com/RafaelSSchneider/BLE-Android-Library-for-Unity/assets/20550252/2dc42040-8d49-4ac7-ad30-e28410537dbd)
 
+Modelo de como ocorre as comunicações entre as duas linguagens de programação.
+
 # BLE Manager
 
+## ScanCallback
+
+## BluetoothGattCallback
 
 # Unity Object
+
+Define o que terá de informações a serem enviadas para o Unity, como um JSON.
 
 
 
