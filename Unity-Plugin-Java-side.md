@@ -34,12 +34,27 @@ Para o arquivo zip, você apenas irá atualizar onde o arquivo do UnityPlayer es
 
 # Unity BLE Bridge
 
+Será o principal responsável do lado do java para a comunicação, ele é instanciado quando o JAR (do lado do unity) for instanciado, assim, é possível obter todos os métodos que estão dentro dele.
+Como instanciar ele do lado do Unity:
+```
+using UnityEngine.Android;
+
+private AndroidJavaObject unityBLEBridge = null; //Unity cria um objeto java em c#, ocorre comunicação através do JNI
+
+AndroidJavaClass pluginClass = new AndroidJavaClass("com.rafael.playblowplugin.UnityBLEBridge"); 
+pluginClass.CallStatic("initialize");
+unityBLEBridge = pluginClass.CallStatic<AndroidJavaObject>("getInstance");
+
+unityBLEBridge.CallStatic("startScan"); //nome "startScan" é em referencia ao que possui do lado do java!
+
+```
+![image](https://github.com/RafaelSSchneider/BLE-Android-Library-for-Unity/assets/20550252/2dc42040-8d49-4ac7-ad30-e28410537dbd)
+
+# BLE Manager
 
 
 # Unity Object
 
 
-
-# BLE Manager
 
 
