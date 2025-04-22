@@ -32,9 +32,11 @@ Após isso, você estará pronto para gerar o arquivo jar pela função "createJ
 
 Para o arquivo zip, você apenas irá atualizar onde o arquivo do UnityPlayer está localizado em seu computador e executar a função "createJar" do gradle.
 
-# Unity BLE Bridge (chamado UnityBLEPlugin dentro da Unity)
+# Unity BLE Bridge
 
-Será o principal responsável do lado do java para a comunicação, ele é instanciado quando o JAR (do lado do unity) for instanciado, assim, é possível obter todos os métodos que estão dentro dele.
+Será o principal responsável do lado do java para a comunicação, ele é instanciado quando o JAR (do lado do unity) for instanciado, assim, é possível obter todos os métodos que estão dentro dele. (É necessário ter os métodos que podem ser chamados dentro dele, caso não exista, eles não são acessíveis na parte da Unity)
+
+Do lado da Unity
 Como instanciar ele do lado do Unity:
 ```
 using UnityEngine.Android;
@@ -54,8 +56,11 @@ Modelo de como ocorre as comunicações entre as duas linguagens de programaçã
 
 # BLE Manager
 
+Do lado da Unity:
 É que irá inicializar o plugin dentro do Unity, ele irá chamar a classe na qual irá criar uma instancia do Plugin 
 
+Do lado do Java:
+Responsável por todas functions que são possíveis serem executadas do lado do Java, desde se conectar até ler os dados do aparelho, onde elas são criadas para o dispositivo que é utilizado
 ## ScanCallback
 
 ## BluetoothGattCallback
